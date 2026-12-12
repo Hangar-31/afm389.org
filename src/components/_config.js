@@ -49,6 +49,10 @@ export default {
       to: "/news-and-articles",
     },
     {
+      name: "Gallery",
+      to: "/gallery",
+    },
+    {
       name: "Contact",
       to: "/contact",
     },
