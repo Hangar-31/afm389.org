@@ -226,6 +226,20 @@ function NewsAndEvents({ data, pageContext }) {
                           @media (max-width: 500px) {
                             height: 265px;
                           }
+                        }
+                        .video-embed {
+                          position: relative;
+                          aspect-ratio: 16 / 9;
+                          margin-bottom: 15px;
+                          iframe {
+                            position: absolute;
+                            inset: 0;
+                            width: 100%;
+                            height: 100%;
+                            margin: 0;
+                            border: 0;
+                          }
+                        }
                       `}
                         dangerouslySetInnerHTML={{ __html: html }}
                       />

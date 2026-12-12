@@ -210,10 +210,11 @@ function MainNavbar1({
           css={css`
             display: flex;
             justify-content: space-between;
+            gap: 10px;
             @media (max-width: 991px) {
               display: none !important;
             }
-            
+
           `}
         >
           {_config.mainNav.map(link => (

@@ -53,6 +53,17 @@ exports.createPages = ({ actions, graphql }) => {
       post.node.fileAbsolutePath.includes("static/news-and-articles")
     );
 
+    const albumTemplate = path.resolve("src/templates/GalleryAlbum.js");
+    result.data.allMarkdownRemark.edges
+      .filter((album) => album.node.fileAbsolutePath.includes("static/gallery/"))
+      .forEach((album) => {
+        createPage({
+          path: album.node.fields.path,
+          component: albumTemplate,
+          context: { id: album.node.id },
+        });
+      });
+
     posts.forEach((post, i) => {
       const nextNext =
         typeof posts[i + 2] === "undefined" ? null : posts[i + 2].node;
@@ -89,6 +100,12 @@ exports.createSchemaCustomization = ({ actions }) => {
       request_form: String
       usage_form: String
       linkedin: String
+      description: String
+      photos: [MarkdownRemarkFrontmatterPhotos]
+    }
+    type MarkdownRemarkFrontmatterPhotos @infer {
+      alt: String
+      caption: String
     }
   `);
 };
