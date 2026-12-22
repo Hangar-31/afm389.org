@@ -113,13 +113,17 @@ export default function Gallery({ data }) {
             ) : (
               <ul css={albumGrid}>
                 {albums.map((album) => {
-                  const { title, date, photos } = album.frontmatter;
-                  const count = (photos || []).length;
+                  const { title, date } = album.frontmatter;
+                  // Same rule as the album page: skip photos that can't be shown.
+                  const photos = (album.frontmatter.photos || []).filter(
+                    (photo) => photo?.image?.childImageSharp
+                  );
+                  const count = photos.length;
                   return (
                     <li key={album.fields.path}>
                       <Link to={album.fields.path} css={albumCard}>
                         <div className="cover">
-                          <CmsImage image={photos?.[0]?.image} alt="" />
+                          <CmsImage image={photos[0]?.image} alt="" />
                         </div>
                         <div className="details">
                           <h2>{title}</h2>

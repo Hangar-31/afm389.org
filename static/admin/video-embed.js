@@ -21,12 +21,17 @@ function unescapeHtml(text) {
 // Turns a YouTube or Vimeo page link into its player address, or null.
 function embedUrl(link) {
   let url;
+  let address = String(link || "").trim();
+  // Links are often copied without the https:// part.
+  if (address && !/^[a-z][a-z0-9+.-]*:/i.test(address)) {
+    address = `https://${address}`;
+  }
   try {
-    url = new URL(String(link || "").trim());
+    url = new URL(address);
   } catch (e) {
     return null;
   }
-  const host = url.hostname.replace(/^(www\.|m\.)/, "");
+  const host = url.hostname.replace(/^(www\.|m\.|music\.)/, "");
   const parts = url.pathname.split("/").filter(Boolean);
 
   let youtubeId = null;

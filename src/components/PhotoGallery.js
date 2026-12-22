@@ -100,7 +100,7 @@ const control = css`
 export default function PhotoGallery({ photos, albumTitle }) {
   const dialog = useRef(null);
   const [index, setIndex] = useState(null);
-  const shown = photos.filter((photo) => photo.image?.childImageSharp);
+  const shown = photos.filter((photo) => photo?.image?.childImageSharp);
   const count = shown.length;
 
   const open = (i) => {
@@ -132,7 +132,9 @@ export default function PhotoGallery({ photos, albumTitle }) {
     <>
       <ul css={grid}>
         {shown.map((photo, i) => (
-          <li key={photo.image.childImageSharp.full.src}>
+          // An album can hold the same photo twice, so the file alone isn't unique.
+          // eslint-disable-next-line react/no-array-index-key
+          <li key={`${photo.image.childImageSharp.full.src}-${i}`}>
             <button
               type="button"
               css={thumbButton}

@@ -37,7 +37,7 @@ collections:
         summary: "{{fields.caption}}"
         hint: "The first photo is the album's cover. Drag photos by the handle to reorder them."
         fields:
-          - { name: image, label: Photo, widget: image }
+          - { name: image, label: Photo, widget: image, hint: "Use JPG or PNG files. iPhone HEIC photos won't show on the site." }
           - { name: caption, label: Caption, required: false, hint: "Shown under the photo in the full-size view and read by screen readers." }
   - name: testimonials
     label: Testimonials

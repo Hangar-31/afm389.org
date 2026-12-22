@@ -7,6 +7,11 @@ const urlMaker = (pathWay) => {
   }`;
 };
 
+// Album names often contain periods ("St. Cloud"), so drop only the extension.
+// News keeps urlMaker's shorter form so existing links don't change.
+const albumUrl = (filePath) =>
+  `/gallery/${path.basename(filePath, ".md").replace(/\./g, "")}`;
+
 exports.createPages = ({ actions, graphql }) => {
   const { createPage } = actions;
 
@@ -116,7 +121,9 @@ exports.onCreateNode = ({ node, actions }) => {
     createNodeField({
       node,
       name: `path`,
-      value: urlMaker(node.fileAbsolutePath),
+      value: node.fileAbsolutePath.includes("static/gallery/")
+        ? albumUrl(node.fileAbsolutePath)
+        : urlMaker(node.fileAbsolutePath),
     });
   }
 };
