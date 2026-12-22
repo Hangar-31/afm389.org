@@ -17,6 +17,28 @@ collections:
       - { name: title, label: Title }
       - { name: image, label: Post Image, widget: image }
       - { name: body, label: Body, widget: markdown }
+  - name: gallery
+    label: Photo Gallery
+    label_singular: Album
+    folder: static/gallery
+    create: true
+    slug: "{{year}}-{{slug}}"
+    summary: "{{title}} ({{year}}-{{month}}-{{day}})"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Album title }
+      - { name: date, label: Date, widget: datetime, time_format: false, hint: "Albums are listed newest first." }
+      - { name: description, label: Description, widget: text, required: false }
+      - name: photos
+        label: Photos
+        label_singular: Photo
+        widget: list
+        min: 1
+        summary: "{{fields.caption}}"
+        hint: "The first photo is the album's cover. Drag photos by the handle to reorder them."
+        fields:
+          - { name: image, label: Photo, widget: image, hint: "Use JPG or PNG files. iPhone HEIC photos won't show on the site." }
+          - { name: caption, label: Caption, required: false, hint: "Shown under the photo in the full-size view and read by screen readers." }
   - name: testimonials
     label: Testimonials
     folder: static/testimonials
